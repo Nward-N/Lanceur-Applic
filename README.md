@@ -2,7 +2,7 @@
 
 Lanceur local de projets web pour Windows. Démarrez le frontend et le backend d’une application en un clic, sans ouvrir d’éditeur ni de terminal. Idéal pour les démos devant un client.
 
-<!-- Ajoutez une capture : ![Aperçu d’Applic](capture.png) -->
+![Aperçu d’Applic](capture.png)
 
 ## Fonctionnalités
 
