@@ -6,14 +6,26 @@ const { randomUUID } = require('crypto');
 
 const PORT = 4545;
 const DATA = path.join(__dirname, 'projects.json');
-const PARTS = ['frontend', 'backend'];
+const isWindows = process.platform === 'win32';
 const running = new Map(); // "id:partie" -> processus
 const logs = new Map(); // id -> lignes
+const localUrls = new Map(); // id -> { frontend, backend }
 
 // ---------- Données ----------
 function readProjects() {
   if (!fs.existsSync(DATA)) return [];
-  return JSON.parse(fs.readFileSync(DATA, 'utf8'));
+  return JSON.parse(fs.readFileSync(DATA, 'utf8')).map(upgrade);
+}
+
+// Convertit un ancien projet (un frontend + un backend) en liste de services
+function upgrade(project) {
+  if (project.services) return project;
+  const { frontendDir, frontendCmd, backendDir, backendCmd, ...rest } = project;
+  const services = [
+    { type: 'frontend', name: 'Frontend', dir: frontendDir, commands: frontendCmd },
+    { type: 'backend', name: 'Backend', dir: backendDir, commands: backendCmd },
+  ];
+  return { ...rest, services: services.filter((service) => service.commands) };
 }
 
 function saveProjects(list) {
@@ -24,29 +36,57 @@ function saveProjects(list) {
 function cleanProject(input) {
   const text = (value) => String(value || '').trim();
   const project = { id: input.id || randomUUID() };
-  for (const key of ['name', 'description', 'url', 'logo', 'frontendDir', 'frontendCmd', 'backendDir', 'backendCmd']) {
+  for (const key of ['name', 'description', 'logo']) {
     project[key] = text(input[key]);
   }
   if (!project.name) throw new Error('Le nom est obligatoire.');
-  if (project.url && !/^https?:\/\//i.test(project.url)) throw new Error('L’URL doit commencer par http://');
-  if (!project.frontendCmd && !project.backendCmd) throw new Error('Ajoute au moins une commande.');
-  const isImage = /^data:image\/png;base64,[a-z0-9+/=]+$/i.test(project.logo);
-  if (project.logo && (!isImage || project.logo.length > 300000)) throw new Error('Logo invalide ou trop lourd.');
-  for (const part of PARTS) {
-    const dir = project[part + 'Dir'];
-    if (project[part + 'Cmd'] && !(dir && fs.existsSync(dir))) {
-      throw new Error(`Dossier ${part} introuvable : ${dir || '(vide)'}`);
-    }
-  }
+  const names = new Set();
+  project.services = (input.services || []).map((service) => {
+    const type = service.type === 'backend' ? 'backend' : 'frontend';
+    const label = type === 'backend' ? 'Backend' : 'Frontend';
+    const name = text(service.name).replace(/[\[\]]/g, '') || `${label} ${names.size + 1}`;
+    const dir = text(service.dir);
+    const commands = text(service.commands);
+    if (names.has(name)) throw new Error(`Deux services portent le nom « ${name} ».`);
+    names.add(name);
+    if (!commands) throw new Error(`Ajoute une commande au service « ${name} ».`);
+    if (!(dir && fs.existsSync(dir))) throw new Error(`Dossier introuvable pour « ${name} » : ${dir || '(vide)'}`);
+    return { type, name, dir, commands };
+  });
+  if (!project.services.length) throw new Error('Ajoute au moins un service.');
   return project;
 }
 
 // ---------- Processus ----------
-function addLog(id, part, data) {
+const LOCAL_URL = /https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1?\])(?::\d+)?[^\s"'<>()\[\]]*/i;
+
+// Retient l'adresse locale affichée par un frontend (jamais l'adresse IP du réseau)
+function detectUrl(id, name, line) {
+  const match = line.match(LOCAL_URL);
+  if (!match) return;
+  const urls = localUrls.get(id) || new Map();
+  // La ligne « Local: » de Vite est prioritaire
+  if (!urls.has(name) || line.includes('Local:')) {
+    urls.set(name, match[0].replace(/[.,;:]+$/, '').replace(/\/\/(0\.0\.0\.0|\[::\])/, '//localhost'));
+  }
+  localUrls.set(id, urls);
+}
+
+// Un lien possible par frontend (les backends ne s’ouvrent pas)
+function openUrlsOf(project) {
+  const urls = localUrls.get(project.id);
+  return project.services
+    .filter((service) => service.type === 'frontend' && urls?.has(service.name))
+    .map((service) => ({ name: service.name, url: urls.get(service.name) }));
+}
+
+function addLog(id, type, name, data) {
   const lines = logs.get(id) || [];
   const clean = data.toString().replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '');
   for (const line of clean.split(/\r?\n/)) {
-    if (line.trim()) lines.push(`[${part}] ${line}`);
+    if (!line.trim()) continue;
+    lines.push(`[${type} ${name}] ${line}`);
+    if (type === 'frontend' && !line.startsWith('> ')) detectUrl(id, name, line);
   }
   logs.set(id, lines.slice(-500));
 }
@@ -56,43 +96,60 @@ function childrenOf(id) {
   return [...running].filter(([key]) => key.startsWith(`${id}:`)).map(([, child]) => child);
 }
 
-// Une commande par ligne
-function commandsOf(project, part) {
-  return project[part + 'Cmd'].split('\n').map((line) => line.trim()).filter(Boolean);
-}
-
-function run(project, part, command, number) {
-  const key = `${project.id}:${part}:${number}`;
-  const label = `${part} ${number}`;
+function run(project, service, command, key) {
+  const log = (data) => addLog(project.id, service.type, service.name, data);
   const child = spawn(command, {
-    cwd: project[part + 'Dir'],
+    cwd: service.dir,
     shell: true,
     windowsHide: true,
+    detached: !isWindows, // macOS / Linux : un groupe de processus par commande
     env: { ...process.env, FORCE_COLOR: '0', PYTHONUNBUFFERED: '1', PYTHONIOENCODING: 'utf-8' },
   });
   running.set(key, child);
-  addLog(project.id, label, `> ${command}`);
-  child.stdout.on('data', (data) => addLog(project.id, label, data));
-  child.stderr.on('data', (data) => addLog(project.id, label, data));
-  child.on('error', (err) => addLog(project.id, label, `Erreur : ${err.message}`));
+  log(`> ${command}`);
+  child.stdout.on('data', log);
+  child.stderr.on('data', log);
+  child.on('error', (err) => log(`Erreur : ${err.message}`));
   child.on('close', (code) => {
     running.delete(key);
-    addLog(project.id, label, `Processus terminé (code ${code})`);
+    log(`Processus terminé (code ${code})`);
   });
 }
 
-// Les commandes démarrent toutes en même temps
+// Toutes les commandes de tous les services démarrent en même temps
 function start(project) {
   if (childrenOf(project.id).length) return;
   logs.set(project.id, []);
-  for (const part of PARTS) {
-    commandsOf(project, part).forEach((command, i) => run(project, part, command, i + 1));
-  }
+  localUrls.delete(project.id);
+  project.services.forEach((service, i) => {
+    const commands = service.commands.split('\n').map((line) => line.trim()).filter(Boolean);
+    commands.forEach((command, j) => run(project, service, command, `${project.id}:${i}:${j}`));
+  });
+}
+
+// macOS / Linux : le signal est envoyé à tout le groupe (pid négatif)
+function signalGroup(pid, signal) {
+  try {
+    process.kill(-pid, signal);
+  } catch {} // déjà arrêté
 }
 
 function killTree(child) {
   return new Promise((resolve) => {
-    execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true }, () => resolve());
+    if (isWindows) {
+      execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true }, () => resolve());
+      return;
+    }
+    // Arrêt propre, puis forcé après 3 secondes
+    const force = setTimeout(() => {
+      signalGroup(child.pid, 'SIGKILL');
+      resolve();
+    }, 3000);
+    child.once('close', () => {
+      clearTimeout(force);
+      resolve();
+    });
+    signalGroup(child.pid, 'SIGTERM');
   });
 }
 
@@ -103,6 +160,10 @@ function stop(id) {
 // Filet de sécurité : tout est tué quand le lanceur se ferme
 process.on('exit', () => {
   for (const child of running.values()) {
+    if (!isWindows) {
+      signalGroup(child.pid, 'SIGTERM');
+      continue;
+    }
     try {
       execFileSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
     } catch {}
@@ -149,7 +210,7 @@ async function handle(req, res) {
   const list = readProjects();
 
   if (!id && req.method === 'GET') {
-    return send(res, 200, list.map((p) => ({ ...p, running: childrenOf(p.id).length })));
+    return send(res, 200, list.map((p) => ({ ...p, running: childrenOf(p.id).length, openUrls: openUrlsOf(p) })));
   }
   if (!id && req.method === 'POST') {
     const project = cleanProject(await readBody(req));
