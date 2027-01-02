@@ -1,6 +1,6 @@
 # Applic
 
-Lanceur local de projets web pour Windows. Démarrez le frontend et le backend d’une application en un clic, sans ouvrir d’éditeur ni de terminal. Idéal pour les démos devant un client.
+Lanceur local de projets web pour Windows. Démarrez le frontend et le backend d’une application en un clic, sans ouvrir d’éditeur ni de terminal. Idéal pour les démos devant un client ou pour vos soutenances.
 
 ![Aperçu d’Applic](capture.png)
 
