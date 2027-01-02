@@ -1,24 +1,16 @@
-<div align="center">
+<div align="center">APPLIC_
 
-<<<<<<< HEAD
-Lanceur local de projets web pour Windows. Démarrez le frontend et le backend d’une application en un clic, sans ouvrir d’éditeur ni de terminal. Idéal pour les démos devant un client ou pour vos soutenances.
-=======
-# APPLIC_
->>>>>>> 2b8a592 (Grand Mise à jour)
-
-**Vos démos web, lancées en un clic.**<br>
+Vos démos web, lancées en un clic.<br>
 Un lanceur local pour démarrer frontend et backend sans ouvrir d’éditeur ni de terminal.
 
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-000?style=flat-square)
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-000?style=flat-square&logo=nodedotjs)
-![Dépendances](https://img.shields.io/badge/d%C3%A9pendances%20npm-0-000?style=flat-square)
-![Licence](https://img.shields.io/badge/licence-MIT-000?style=flat-square)
+"Windows" (https://img.shields.io/badge/Windows-10%20%7C%2011-000?style=flat-square)
+"Node.js" (https://img.shields.io/badge/Node.js-18%2B-000?style=flat-square&logo=nodedotjs)
+"Dépendances" (https://img.shields.io/badge/d%C3%A9pendances%20npm-0-000?style=flat-square)
+"Licence" (https://img.shields.io/badge/licence-MIT-000?style=flat-square)
 
-[Aperçu](#-aperçu) · [Fonctionnalités](#-fonctionnalités) · [Installation](#-installation) · [Utilisation](#-utilisation) · [Dépannage](#-dépannage)
+"Aperçu" (#-aperçu) · "Fonctionnalités" (#-fonctionnalités) · "Installation" (#-installation) · "Utilisation" (#-utilisation) · "Dépannage" (#-dépannage)
 
-</div>
-
----
+</div>---
 
 ## 📸 Aperçu
 
