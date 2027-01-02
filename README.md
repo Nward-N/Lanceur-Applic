@@ -23,8 +23,8 @@ Lanceur local de projets web pour Windows. Démarrez le frontend et le backend d
 ## Installation
 
 ```bash
-git clone https://github.com/TON-PSEUDO/TON-DEPOT.git
-cd TON-DEPOT
+git clone https://github.com/Nward-N/Lanceur-Applic.git
+cd Lanceur-Applic
 ```
 
 Aucun `npm install` n’est nécessaire.
