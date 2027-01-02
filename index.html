@@ -5,114 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applic</title>
 <style>
-:root{color-scheme:dark;--bg:#05060f;--card:#0e1122cc;--line:#262b49;--text:#f1f3ff;--muted:#a0a7cc;--a:#7c6cff;--b:#22d3ee;--green:#34e5a0;--red:#ff5470}
+:root{color-scheme:dark;--line:#333;--muted:#999}
 *{box-sizing:border-box;margin:0}
-html{font-size:clamp(16px,.35vw + 12px,22px)}
-body{height:100vh;display:flex;overflow:hidden;color:var(--text);font:1rem/1.5 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:radial-gradient(60rem 40rem at 10% -10%,#7c6cff30,transparent),radial-gradient(50rem 35rem at 90% 110%,#22d3ee22,transparent),var(--bg)}
-.page{flex:1;min-width:0;overflow:auto;padding:2rem}
-header{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:2rem}
-.brand{display:flex;gap:.8rem;align-items:center;margin-right:auto}
-.brand svg{width:3rem;height:3rem;color:var(--b)}
-h1{font-size:1.8rem;line-height:1.2}h2{font-size:1.3rem}
-.muted{color:var(--muted)}
-svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-input,textarea,button,.btn{font:inherit;color:var(--text);background:#131730;border:1px solid var(--line);border-radius:.8rem;padding:.65rem 1rem}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;cursor:pointer;text-decoration:none}
-button:hover,.btn:hover{border-color:var(--b)}
+html{font-size:clamp(14px,.25vw + 11px,19px)}
+body{height:100vh;display:flex;overflow:hidden;background:#000;color:#fff;font:1rem/1.5 "Chakra Petch",Bahnschrift,"Segoe UI",sans-serif}
+.page{flex:1;min-width:0;overflow:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+header{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.brand{display:flex;gap:.7rem;align-items:center;margin-right:auto}
+.brand svg{width:2.2rem;height:2.2rem}
+h1{font-size:1.7rem;line-height:1.2;text-transform:uppercase}h1::after{content:"_"}
+h2{font-size:1.15rem}h3{font-size:1rem;letter-spacing:.15em;text-transform:uppercase}
+.muted,small{color:var(--muted)}small{font-size:.85rem}
+svg{width:1.15rem;height:1.15rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+input,button,.btn{font:inherit;color:#fff;background:#000;border:1px solid #555;border-radius:10px;padding:.55rem .9rem}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.8rem;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:#fff}
 button:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-.primary{background:linear-gradient(120deg,var(--a),#0e9fc4);border:0;font-weight:600}
-.stop{background:var(--red);border:0;color:#1a0207;font-weight:700}
-.danger{color:var(--red)}
-#grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(23rem,100%),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
-.card.selected{border-color:var(--a);box-shadow:0 0 2rem #7c6cff44}
-.top{display:flex;gap:1rem;align-items:center}
-.avatar{width:3.8rem;height:3.8rem;border-radius:1.1rem;display:grid;place-items:center;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--a),var(--b));flex:none}
-.state{display:flex;gap:.6rem;align-items:center;color:var(--muted)}
-.dot{width:.7rem;height:.7rem;border-radius:50%;background:#596080}
-.on .state{color:var(--green)}.on .dot{background:var(--green);animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #34e5a099}100%{box-shadow:0 0 0 .6rem #34e5a000}}
+:focus-visible,.drop:focus-within{outline:2px solid #fff;outline-offset:2px}
+.primary,.stop{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.primary:hover,.stop:hover{background:#ddd}
+.danger{border-style:dashed}
+#grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(21rem,100%),1fr));align-content:start}
+.card{border:1px solid var(--line);border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;gap:.8rem}
+.card.selected{border-color:#fff}
+.top{display:flex;gap:.8rem;align-items:center}
+img{object-fit:cover}
+.avatar{width:3rem;height:3rem;flex:none;display:grid;place-items:center;border:1px solid #fff;border-radius:10px;font-weight:700;font-size:1.3rem}
+.state{display:flex;gap:.5rem;align-items:center;color:var(--muted)}
+.dot{width:.6rem;height:.6rem;border:1px solid currentColor}
+.on .state,.on .dot{color:#86e0a8}.on .dot{background:#86e0a8;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.on .dot{animation:none}}
-.part{display:flex;gap:.8rem;border-top:1px solid var(--line);padding-top:.8rem;overflow-wrap:anywhere}
-.part svg{color:var(--b);margin-top:.2rem}
-code,pre,textarea{font-family:"Cascadia Code",Consolas,monospace;font-size:.9rem}
-code{display:block}
-.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
-.actions .main{flex:1 1 100%}
-.actions>*{flex:1}
-aside{width:clamp(25rem,36vw,52rem);display:flex;flex-direction:column;gap:1rem;padding:1.5rem;background:#080a16;border-left:1px solid var(--line)}
+.part{display:flex;gap:.7rem;border-top:1px solid var(--line);padding-top:.7rem;overflow-wrap:anywhere}
+code,pre{font-family:"Cascadia Code",Consolas,monospace;font-size:.85rem}code{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.actions>*{flex:1}.actions .main{flex:1 1 100%}
+.views{display:flex;gap:.4rem}
+.views button.active{background:#262626;border-color:#fff}
+#grid.list{grid-template-columns:1fr}
+.list .card{flex-direction:row;flex-wrap:wrap;align-items:center;padding:.8rem 1rem}
+.list .card>.top{flex:1 1 16rem}
+.list .card>p,.list .card>.part,.list .card>.address{display:none}
+.list .actions{flex:2 1 28rem;margin:0}.list .actions .main{flex:1}
+footer{margin-top:auto;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+aside{width:clamp(23rem,34vw,48rem);display:flex;flex-direction:column;gap:.9rem;padding:1.5rem;border-left:1px solid #555;background:#000}
 aside[hidden]{display:none}
 .head{display:flex;gap:1rem;align-items:center;justify-content:space-between}
-pre{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#02030a;border:1px solid var(--line);border-radius:1rem;padding:1rem;line-height:1.7}
-.err{color:var(--red)}.ok{color:var(--green)}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;padding:.9rem;line-height:1.7;color:#bbb}
+.urls{max-height:38%;overflow:auto;display:grid;gap:.5rem;align-content:start;flex:none}
+.url{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem}
+.url div{flex:1;min-width:0;overflow-wrap:anywhere}a{color:#fff}
 .empty{grid-column:1/-1;text-align:center;padding:4rem 1rem}
-.empty svg{width:9rem;height:9rem;color:var(--a);stroke-width:.8}
-dialog{margin:auto;width:min(46rem,94vw);background:#0e1122;color:var(--text);border:1px solid var(--line);border-radius:1.4rem;padding:2rem}
-dialog::backdrop{background:#000c}
-form{display:grid;gap:1rem}label{display:grid;gap:.3rem;color:var(--muted)}textarea{resize:vertical}
-@media(max-width:1100px){aside{position:fixed;inset:0 0 0 auto;width:min(40rem,92vw);box-shadow:-2rem 0 4rem #000a}}
-pre{min-height:0}
-img{object-fit:cover}
-img.avatar{background:#131730}
-.urls{max-height:38%;overflow:auto;display:grid;gap:.6rem;align-content:start;flex:none}
-.url{display:flex;gap:.8rem;align-items:center;background:#131730;border:1px solid var(--line);border-radius:.8rem;padding:.6rem .8rem}
-.url div{flex:1;min-width:0;overflow-wrap:anywhere}
-.url a{color:var(--b)}
-.views button.active{border-color:var(--a);background:#7c6cff33}
-.views,.logo{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-#grid.list{grid-template-columns:1fr}
-.list .card{flex-direction:row;flex-wrap:wrap;align-items:center}
-.list .card>.top{flex:1 1 18rem}
-.list .card>p,.list .card>.part,.list .card>.address{display:none}
-.list .actions{flex:2 1 30rem;margin:0}
-.list .actions .main{flex:1}
+.empty svg{width:7rem;height:7rem;stroke-width:.8}
+dialog{margin:auto;width:min(68rem,95vw);max-height:94vh;overflow:auto;padding:0;color:#fff;background:#0a0a0a;border:1px solid #444;border-radius:16px}
+dialog::backdrop{background:#000d}
+.bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.5rem;background:#0a0a0a;border-bottom:1px solid var(--line)}
+.bar>div{margin-right:auto}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:1rem;padding:1.5rem}
+section{display:flex;flex-direction:column;gap:1rem;align-content:start;border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+.wide{grid-column:1/-1}
+label,.group{display:flex;flex-direction:column;gap:.25rem;font-weight:700}
+label input,.group input,label small,.group small{font-weight:400}
+.rows{display:grid;gap:.5rem}.row{display:flex;gap:.5rem}.row input{flex:1;min-width:0}
+.add{border-style:dashed}
+.identity{flex-direction:row;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;gap:.5rem;width:12rem}
+.drop{flex:1;position:relative;align-items:center;justify-content:center;text-align:center;border:1px dashed #666;border-radius:12px;padding:1rem;cursor:pointer}
+.drop:hover{border-color:#fff}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop img{width:7rem;height:7rem;border-radius:10px}
+.drop img[hidden],.drop.has>:not(img):not(input){display:none}
+.id-fields{flex:1 1 20rem;display:flex;flex-direction:column;gap:1rem}
+.delete{padding:0 1.5rem 1.5rem}
+@media(max-width:1100px){aside{position:fixed;inset:0 0 0 auto;width:min(40rem,92vw)}}
+.address{color:#7cbcff}
+/* Terminal */
+.term{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid #555;border-radius:12px;overflow:hidden;box-shadow:0 0 30px #ffffff1c;background:repeating-linear-gradient(#0a0a0a 0 3px,#0f0f0f 3px 4px)}
+.term-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.6rem .8rem;border-bottom:1px solid var(--line);background:#111}
+.term-bar strong{margin-right:auto}
+.pill{display:flex;gap:.25rem;align-items:center;border:1px solid var(--c);color:var(--c);border-radius:20px;padding:0 .5rem;font-size:.8rem}
+.lines{flex:1;min-height:0;overflow:auto;padding:.7rem;font:.82rem/1.6 "Cascadia Code",Consolas,monospace;overflow-wrap:anywhere}
+.line{display:flex;gap:.5rem;margin-top:.25rem;padding:.35rem .5rem;border-left:3px solid var(--c);border-radius:8px;color:#ccc}
+.line svg{color:var(--c);margin-top:.15rem}.line b{color:var(--muted);font-weight:400;width:3.2rem;flex:none}.line span{flex:1;min-width:0}
+.line a{color:#7cbcff}
+.new{animation:slide .3s ease-out}@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
+.ok{--c:#86e0a8}.warn{--c:#f5bd6a}.err{--c:#f58a8a}.cmd{--c:#fff}.info{--c:#777}
+.line.ok,.line.warn,.line.err{color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.line.cmd{color:#fff;font-weight:700}
+.cursor{display:inline-block;width:.55rem;height:1rem;vertical-align:-2px;background:#fff;box-shadow:0 0 10px #fff;animation:cursor 1s step-end infinite}
+@keyframes cursor{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.new,.cursor{animation:none}}
 </style>
 </head>
 <body>
-<svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol><symbol id="i-logs" viewBox="0 0 24 24"><path d="M4 6l5 5-5 5M12 18h8"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-front" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11zM9 12H4l3-4h5M12 15v5l4-3v-5M6 16l-3 5 5-3"/></symbol></svg>
+<svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.1"/></symbol><symbol id="i-cmd" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol><symbol id="i-logs" viewBox="0 0 24 24"><path d="M4 6l5 5-5 5M12 18h8"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-front" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11zM9 12H4l3-4h5M12 15v5l4-3v-5M6 16l-3 5 5-3"/></symbol></svg>
 <div class="page">
   <header>
     <div class="brand"><svg><use href="#i-rocket"/></svg><div><h1>Applic</h1><p class="muted" id="summary"></p></div></div>
     <input id="search" type="search" placeholder="Rechercher une application" aria-label="Rechercher">
     <div class="views">
-      <button data-action="cards" id="cardsBtn">Cartes</button>
-      <button data-action="list" id="listBtn">Liste</button>
+      <button data-action="cards" id="cardsBtn" aria-label="Vue cartes" title="Vue cartes"><svg><use href="#i-grid"/></svg></button>
+      <button data-action="list" id="listBtn" aria-label="Vue liste" title="Vue liste"><svg><use href="#i-list"/></svg></button>
     </div>
     <button class="primary" data-action="new"><svg><use href="#i-plus"/></svg>Nouvelle Application</button>
     <button data-action="quit"><svg><use href="#i-power"/></svg>Quitter</button>
   </header>
   <main id="grid"></main>
+  <footer>Copyright © 2027 · Nward-N / Nehemia Andriamandimby</footer>
 </div>
 <aside id="console" hidden>
   <div class="head"><h2 id="logTitle"></h2><button data-action="closeLogs" aria-label="Fermer les logs"><svg><use href="#i-close"/></svg></button></div>
-  <pre id="logText"></pre>
+  <div class="term">
+    <div class="term-bar"><svg><use href="#i-logs"/></svg><strong>Nward-N ❯ applic</strong><span class="term-bar" id="counts" style="padding:0;border:0"></span></div>
+    <div class="lines" id="lines">
+      <div>Nward-N@applic:~$ start <span id="logName"></span> ››</div>
+      <div id="logText"></div>
+      <div>Nward-N@applic:~$ <span class="cursor"></span></div>
+    </div>
+  </div>
   <h2>URLs détectées</h2>
   <div class="urls" id="urls"></div>
 </aside>
 
 <dialog id="editor">
   <form id="form">
-    <h2 id="formTitle"></h2>
-    <input type="hidden" name="id">
-    <label>Nom du projet <input name="name" required></label>
-    <label>Description <input name="description"></label>
-    <label>Logo (image) <input id="logoFile" type="file" accept="image/*"></label>
-    <div class="logo">
-      <img class="avatar" id="logoPreview" alt="Aperçu du logo" hidden>
-      <button type="button" data-action="removeLogo">Retirer le logo</button>
+    <div class="bar">
+      <div><h2 id="formTitle"></h2><small>Remplis les infos, enregistre, puis clique sur Start.</small></div>
+      <button type="button" data-action="close"><svg><use href="#i-close"/></svg>Annuler</button>
+      <button class="primary"><svg><use href="#i-check"/></svg>Enregistrer</button>
     </div>
-    <input type="hidden" name="logo">
-    <label>Dossier Frontend <input name="frontendDir" placeholder="C:\Projets\client\front"></label>
-    <label>Commandes Frontend (une par ligne) <textarea name="frontendCmd" rows="3" placeholder="npm run dev"></textarea></label>
-    <label>Dossier Backend <input name="backendDir" placeholder="C:\Projets\client\api"></label>
-    <label>Commandes Backend (une par ligne) <textarea name="backendCmd" rows="3" placeholder="php artisan serve&#10;php artisan queue:work"></textarea></label>
-    <label>URL d’ouverture <input name="url" type="url" placeholder="http://localhost:3000"></label>
-    <div class="actions">
-      <button class="primary">Enregistrer</button>
-      <button type="button" data-action="close">Annuler</button>
-      <button type="button" class="danger" data-action="delete" id="deleteBtn">Supprimer</button>
+    <input type="hidden" name="id"><input type="hidden" name="logo">
+    <div class="fields">
+      <section class="wide identity">
+        <div class="logo">
+          <label class="drop" id="drop">
+            <input id="logoFile" type="file" accept="image/*">
+            <img id="logoPreview" alt="Aperçu du logo" hidden>
+            <svg><use href="#i-upload"/></svg>Logo<small>Clique ou glisse une image</small>
+          </label>
+          <button type="button" data-action="removeLogo" id="removeLogo">Retirer le logo</button>
+        </div>
+        <div class="id-fields">
+          <label>Nom du projet *<small>Le nom affiché dans la liste</small><input name="name" required placeholder="Ex. : Boutique Client X"></label>
+          <label>URL d’ouverture<small>Adresse ouverte par « Ouvrir l’app »</small><input name="url" type="url" placeholder="http://localhost:5173"></label>
+          <label>Description<small>Une phrase pour reconnaître le projet (facultatif)</small><input name="description" placeholder="Ex. : site vitrine avec espace admin"></label>
+        </div>
+      </section>
+      <section>
+        <h3>Frontend</h3>
+        <label>Dossier du projet<small>Chemin complet du dossier où lancer les commandes</small><input name="frontendDir" placeholder="C:\Projets\boutique\front"></label>
+        <div class="group">Commandes<small>Une par champ. Elles démarrent en même temps avec Start.</small>
+          <div class="rows" id="frontendRows"></div>
+          <button type="button" class="add" data-action="addCmd" data-part="frontend"><svg><use href="#i-plus"/></svg>Ajouter une commande</button>
+        </div>
+      </section>
+      <section>
+        <h3>Backend</h3>
+        <label>Dossier du projet<small>Chemin complet du dossier où lancer les commandes</small><input name="backendDir" placeholder="C:\Projets\boutique\api"></label>
+        <div class="group">Commandes<small>Une par champ. Elles démarrent en même temps avec Start.</small>
+          <div class="rows" id="backendRows"></div>
+          <button type="button" class="add" data-action="addCmd" data-part="backend"><svg><use href="#i-plus"/></svg>Ajouter une commande</button>
+        </div>
+      </section>
     </div>
+    <div class="delete" id="deleteBtn"><button type="button" class="danger" data-action="delete"><svg><use href="#i-trash"/></svg>Supprimer l’application</button></div>
   </form>
 </dialog>
 
@@ -202,11 +258,38 @@ function renderUrls(id, lines) {
   if (html !== lastUrls) $('#urls').innerHTML = lastUrls = html; // garde le message « Copié »
 }
 
-function lineHtml(line) {
-  let type = '';
-  if (/error|erreur|failed|exception/i.test(line)) type = 'err';
-  else if (/ready|localhost|127\.0\.0\.1|started/i.test(line)) type = 'ok';
-  return `<div class="${type}">${escape(line)}</div>`;
+// Choisit la couleur et l'icône d'une ligne
+function lineType(text) {
+  if (/error|erreur|failed|exception|ERR!/i.test(text)) return 'err';
+  if (/warn|deprecat|attention/i.test(text)) return 'warn';
+  if (text.startsWith('> ')) return 'cmd';
+  if (/ready|running|started|listening|compiled|success/i.test(text)) return 'ok';
+  return 'info';
+}
+
+const ICONS = { ok: 'check', warn: 'warn', err: 'close', cmd: 'cmd', info: 'arrow' };
+
+function lineHtml(line, isNew) {
+  const [, part = '', text = line] = line.match(/^\[(frontend|backend) \d+\] (.*)$/) || [];
+  const type = lineType(text);
+  const content = escape(text).replace(/https?:\/\/[^\s"'<>()]+/g, '<a href="$&" target="_blank" rel="noopener">$&</a>');
+  return `<div class="line ${type} ${isNew ? 'new' : ''}">${icon(ICONS[type])}<b>${part.replace('end', '')}</b><span>${content}</span></div>`;
+}
+
+let seen = []; // lignes déjà affichées
+
+function renderLogs(lines) {
+  if (lines.join('\n') === seen.join('\n')) return;
+  const box = $('#lines');
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  const known = new Set(seen); // seules les nouvelles lignes sont animées
+  $('#logText').innerHTML = lines.map((line) => lineHtml(line, !known.has(line))).join('');
+  $('#counts').innerHTML = ['ok', 'warn', 'err'].map((type) => {
+    const total = $('#logText').querySelectorAll(`.line.${type}`).length;
+    return `<span class="pill ${type}">${icon(ICONS[type])}${total}</span>`;
+  }).join('');
+  if (atBottom) box.scrollTop = box.scrollHeight;
+  seen = lines;
 }
 
 async function refreshLogs() {
@@ -215,18 +298,16 @@ async function refreshLogs() {
   const lines = await api(`projects/${id}/logs`);
   if (id !== logId) return; // on a changé de projet entre-temps
   renderUrls(id, lines);
-  const box = $('#logText');
-  const html = lines.map(lineHtml).join('') || 'Aucun log pour le moment.';
-  if (box.innerHTML === html) return;
-  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
-  box.innerHTML = html;
-  if (atBottom) box.scrollTop = box.scrollHeight;
+  renderLogs(lines);
 }
 
 function showLogs(p) {
   logId = p.id;
   $('#logTitle').textContent = 'Logs : ' + p.name;
   $('#logText').textContent = '';
+  $('#counts').textContent = '';
+  $('#logName').textContent = p.name;
+  seen = [];
   $('#urls').innerHTML = lastUrls = '';
   consoleBox.hidden = false;
 }
@@ -246,11 +327,12 @@ function setLogo(data) {
   form.elements.logo.value = data;
   $('#logoPreview').src = data;
   $('#logoPreview').hidden = !data;
+  $('#drop').classList.toggle('has', !!data);
+  $('#removeLogo').hidden = !data;
 }
 
 // Réduit l'image à 192 px pour garder projects.json léger
-$('#logoFile').addEventListener('change', async (event) => {
-  const file = event.target.files[0];
+async function loadLogo(file) {
   if (!file) return;
   try {
     const image = await createImageBitmap(file);
@@ -262,7 +344,25 @@ $('#logoFile').addEventListener('change', async (event) => {
   } catch {
     alert('Image non reconnue. Utilise un fichier PNG, JPG ou WebP.');
   }
+}
+
+$('#logoFile').addEventListener('change', (event) => loadLogo(event.target.files[0]));
+$('#drop').addEventListener('dragover', (event) => event.preventDefault());
+$('#drop').addEventListener('drop', (event) => {
+  event.preventDefault();
+  loadLogo(event.dataTransfer.files[0]);
 });
+
+// Ajoute un champ de commande
+function addCommand(part, value = '') {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<input aria-label="Commande ${part}" placeholder="${part === 'frontend' ? 'npm run dev' : 'php artisan serve'}">
+    <button type="button" data-action="removeCmd" aria-label="Retirer la commande">${icon('close')}</button>`;
+  row.querySelector('input').value = value;
+  $(`#${part}Rows`).append(row);
+  return row;
+}
 
 // Vue cartes ou liste, mémorisée par le navigateur
 function setView(view) {
@@ -279,6 +379,11 @@ function openEditor(project) {
     if (form.elements[key]) form.elements[key].value = value;
   }
   setLogo(project?.logo || '');
+  for (const part of ['frontend', 'backend']) {
+    $(`#${part}Rows`).textContent = '';
+    const list = commands(project?.[part + 'Cmd'] || '');
+    (list.length ? list : ['']).forEach((command) => addCommand(part, command));
+  }
   $('#formTitle').textContent = project ? 'Modifier l’application' : 'Nouvelle application';
   $('#deleteBtn').hidden = !project;
   editor.showModal();
@@ -289,6 +394,8 @@ const actions = {
   edit: (p) => openEditor(p),
   cards: () => setView('cards'),
   list: () => setView('list'),
+  addCmd: (p, button) => addCommand(button.dataset.part).querySelector('input').focus(),
+  removeCmd: (p, button) => button.closest('.row').remove(),
   removeLogo: () => {
     $('#logoFile').value = '';
     setLogo('');
@@ -339,7 +446,13 @@ document.addEventListener('click', async (event) => {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   try {
-    await api('projects', 'POST', Object.fromEntries(new FormData(form)));
+    const project = Object.fromEntries(new FormData(form));
+    for (const part of ['frontend', 'backend']) {
+      // Le serveur reçoit une commande par ligne
+      const values = [...$(`#${part}Rows`).querySelectorAll('input')].map((input) => input.value.trim());
+      project[part + 'Cmd'] = values.filter(Boolean).join('\n');
+    }
+    await api('projects', 'POST', project);
     editor.close();
     refresh();
   } catch (err) {

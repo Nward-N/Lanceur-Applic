@@ -1,95 +1,109 @@
-# Applic
+<div align="center">
 
+<<<<<<< HEAD
 Lanceur local de projets web pour Windows. Démarrez le frontend et le backend d’une application en un clic, sans ouvrir d’éditeur ni de terminal. Idéal pour les démos devant un client ou pour vos soutenances.
+=======
+# APPLIC_
+>>>>>>> 2b8a592 (Grand Mise à jour)
 
-![Aperçu d’Applic](capture.png)
+**Vos démos web, lancées en un clic.**<br>
+Un lanceur local pour démarrer frontend et backend sans ouvrir d’éditeur ni de terminal.
 
-## Fonctionnalités
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-000?style=flat-square)
+![Node.js](https://img.shields.io/badge/Node.js-18%2B-000?style=flat-square&logo=nodedotjs)
+![Dépendances](https://img.shields.io/badge/d%C3%A9pendances%20npm-0-000?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-MIT-000?style=flat-square)
 
-- Démarrage et arrêt du frontend et du backend en un clic
-- Plusieurs commandes par service, lancées en parallèle
-- Logs en direct dans un panneau latéral
-- Détection des URLs dans les logs, avec bouton de copie
-- Logo personnalisé pour chaque application
-- Vue en cartes ou en liste, et recherche instantanée
-- Aucune dépendance `npm`, interface utilisable hors ligne
+[Aperçu](#-aperçu) · [Fonctionnalités](#-fonctionnalités) · [Installation](#-installation) · [Utilisation](#-utilisation) · [Dépannage](#-dépannage)
 
-## Prérequis
+</div>
 
-- Windows 10 ou 11
-- [Node.js](https://nodejs.org) 18 ou plus récent
-- Les outils nécessaires à vos propres projets (npm, PHP, Python, etc.)
+---
 
-## Installation
+## 📸 Aperçu
+
+![Mode Liste](captures/1-mode-liste.png)
+
+| Mode Cartes | Nouvelle application |
+|---|---|
+| ![Mode Cartes](captures/2-mode-cartes.png) | ![Nouvelle application](captures/3-nouvelle-application.png) |
+
+## 💡 Pourquoi Applic ?
+
+Avant une démo, il faut souvent ouvrir un éditeur, plusieurs terminaux et retrouver les bonnes commandes. Applic enregistre tout une seule fois : ensuite, un clic suffit.
+
+## ✨ Fonctionnalités
+
+| | Fonctionnalité | Description |
+|---|---|---|
+| ▶️ | **Démarrage en un clic** | Lance et arrête le frontend et le backend ensemble |
+| 🧩 | **Multi-commandes** | Plusieurs commandes par service, exécutées en parallèle |
+| 🖥️ | **Terminal en direct** | Succès, alertes et erreurs repérés par couleurs et icônes |
+| 🔗 | **URLs détectées** | Adresses locales et réseau prêtes à copier |
+| 🗂️ | **Cartes ou liste** | Deux vues, avec recherche instantanée |
+| 🖼️ | **Logo par projet** | Image ajoutée par clic ou glisser-déposer |
+| 🌑 | **Thème sombre** | Style « Terminal Tactique » en noir et blanc |
+| 📴 | **Hors ligne** | Node.js natif, sans `npm install` |
+
+## 🚀 Installation
+
+**Prérequis :** Windows 10 ou 11, [Node.js](https://nodejs.org) 18 ou plus récent, et les outils de vos projets (npm, PHP, Python…).
 
 ```bash
 git clone https://github.com/Nward-N/Lanceur-Applic.git
 cd Lanceur-Applic
 ```
 
-Aucun `npm install` n’est nécessaire.
+### Démarrer Applic
 
-## Démarrage
+| Méthode | Quand l’utiliser |
+|---|---|
+| Double-clic sur `Lancer-Dashboard.vbs` | Méthode principale, sans fenêtre |
+| Double-clic sur `Lancer-Dashboard.bat` | Si le `.vbs` est bloqué ou désactivé (une fenêtre apparaît brièvement) |
+| `node server.js` | En dernier recours, puis ouvrez <http://localhost:4545> |
 
-Double-cliquez sur `Lancer-Dashboard.vbs`. Le tableau de bord s’ouvre sur <http://localhost:4545>.
+> Astuce : clic droit sur le lanceur, puis **Envoyer vers → Bureau (créer un raccourci)**.
 
-Pour un accès depuis le Bureau : clic droit sur le fichier, puis **Envoyer vers → Bureau (créer un raccourci)**.
-
-Vous pouvez aussi lancer le serveur à la main avec `node server.js`.
-
-## Utilisation
+## 🎮 Utilisation
 
 1. Cliquez sur **Nouvelle Application**.
-2. Renseignez le nom, les dossiers, les commandes (une par ligne) et l’URL.
+2. Indiquez le nom, les dossiers, les commandes et l’URL, puis **Enregistrer**.
 3. Cliquez sur **Start**, puis sur **Ouvrir l’app**.
-4. En fin de démo, cliquez sur **Quitter** pour arrêter tous les projets.
+4. Après la démo, cliquez sur **Quitter** pour arrêter tous les projets.
 
-Exemple :
+Pour un accès depuis le réseau local, vos serveurs doivent écouter sur le réseau, par exemple `npm run dev -- --host` (Vite) ou `php artisan serve --host=0.0.0.0` (Laravel), puis utilisez l’IP du PC (`ipconfig`).
 
-| Champ | Valeur |
-|---|---|
-| Dossier Frontend | `C:\Projets\boutique\front` |
-| Commandes Frontend | `npm run dev` |
-| Dossier Backend | `C:\Projets\boutique\api` |
-| Commandes Backend | `php artisan serve` |
-| URL | `http://localhost:5173` |
-
-Les commandes d’un même service démarrent en même temps. Pour les enchaîner, écrivez-les sur une seule ligne avec `&&`.
-
-## Accès depuis le réseau local
-
-Vos serveurs doivent écouter sur le réseau, par exemple `npm run dev -- --host` (Vite) ou `php artisan serve --host=0.0.0.0` (Laravel). Utilisez ensuite l’adresse IP du PC (`ipconfig`). Le tableau de bord lui-même reste accessible uniquement depuis ce PC.
-
-## Structure
+## 🗃️ Structure
 
 ```
-server.js              Serveur Node.js et gestion des processus
+server.js              Serveur et gestion des processus
 index.html             Interface
-Lancer-Dashboard.vbs   Démarrage sans fenêtre
+Lancer-Dashboard.vbs   Lanceur principal
+Lancer-Dashboard.bat   Lanceur de secours
 projects.json          Vos applications (créé automatiquement)
 ```
 
-## Sécurité
+## 🔒 Sécurité
 
 - Applic exécute les commandes que vous saisissez : n’ajoutez que des commandes de confiance.
-- Le serveur écoute uniquement sur `127.0.0.1`.
-- Ne publiez pas `projects.json`, qui peut contenir des chemins ou des noms de clients. Ajoutez au `.gitignore` :
+- Le tableau de bord n’est accessible que depuis votre PC (`127.0.0.1`).
+- `projects.json` peut contenir des chemins ou des noms de clients : ne le publiez pas.
 
-```
-projects.json
-projects.json.tmp
-lanceur.log
-```
-
-## Dépannage
+## 🛠️ Dépannage
 
 | Problème | Solution |
 |---|---|
-| Rien ne s’ouvre | Consultez `lanceur.log` et vérifiez `node -v`. |
-| Le script `.vbs` ne se lance pas | VBScript est peut-être désactivé sur votre Windows : utilisez `node server.js`. |
-| Un port reste occupé | `netstat -ano \| findstr :PORT`, puis `taskkill /PID numero /T /F`. |
-| Un projet ne démarre pas | Vérifiez le dossier, la commande et les logs. |
+| Rien ne s’ouvre | Vérifiez `node -v`, puis lancez `node server.js` pour voir l’erreur |
+| Le `.vbs` ne démarre pas | Utilisez `Lancer-Dashboard.bat` |
+| Un port reste occupé | `netstat -ano \| findstr :PORT`, puis `taskkill /PID numero /T /F` |
+| Un projet ne démarre pas | Vérifiez le dossier, la commande et le terminal d’Applic |
 
-## Licence
+---
 
-Distribué sous licence MIT. Voir le fichier `LICENSE`.
+<div align="center">
+
+Licence MIT · Copyright © 2027 **Nward-N / Nehemia Andriamandimby**
+
+Si Applic vous est utile, laissez une ⭐ sur le dépôt !
+
+</div>
